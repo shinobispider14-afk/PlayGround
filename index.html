@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#080d16" />
+  <title>Midnight Run — Infinite City Drive</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080d16'/%3E%3Cpath d='M6 25V7h4l6 9 6-9h4v18h-4V13l-6 9-6-9v12z' fill='%23ef6256'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game-canvas"></div>
+    <div class="world-vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Midnight Run home"><span class="brand-mark">M</span><span>MIDNIGHT<span class="brand-light"> / RUN</span></span></a>
+      <div class="top-center"><span class="live-dot"></span><span>FREE ROAM</span><i></i><span>BUGATTI-INSPIRED GT</span><i></i><span>COASTLINE DISTRICT</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound"><span class="sound-icon">♫</span><span>SOUND <b id="sound-state">OFF</b></span></button>
+    </header>
+
+    <section class="mission-card" id="mission-card">
+      <div class="eyebrow"><span>01</span> &nbsp; NIGHT DRIVE SERIES</div>
+      <h1>OWN THE<br /><em>AFTERHOURS.</em></h1>
+      <p>One city. No finish line.<br />Just you and the open road.</p>
+      <button id="drive-button" class="drive-button"><span>START YOUR DRIVE</span><span class="arrow">↗</span></button>
+      <div class="card-foot"><span>ENDLESS CITY LOOP</span><span>01 — ∞</span></div>
+    </section>
+
+    <div class="hud-top-right">
+      <div class="weather"><span class="weather-icon">☾</span><span>21°</span><i></i><span>2:14 AM</span></div>
+      <div class="district-label"><span class="label-line"></span><span>NEON BAY<br /><small>DOWNTOWN / EAST</small></span></div>
+    </div>
+
+    <section class="drive-hud" aria-label="Driving instruments">
+      <div class="speed-block"><div class="speed-row"><span id="speed-value">118</span><span class="speed-unit">KM/H</span></div><div class="speed-track"><span id="speed-fill"></span></div><div class="speed-caption"><span>VELOCITY</span><span id="speed-status">CRUISING</span></div></div>
+      <div class="gear-block"><span class="gear-label">GEAR</span><strong id="gear-value">4</strong><span class="gear-divider"></span><span class="mode-label">SPORT<br />MODE</span></div>
+      <div class="car-stats"><div class="stat-row"><span>ENGINE</span><div class="stat-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>8.4</b></div><div class="stat-row"><span>BOOST</span><div class="boost-track"><i id="boost-fill"></i></div><b id="boost-label">READY</b></div></div>
+    </section>
+
+    <div class="route-widget"><div class="route-heading"><span>YOUR ROUTE</span><span class="route-pulse">● LIVE</span></div><div class="mini-map"><svg viewBox="0 0 148 78" role="img" aria-label="Infinite city route map"><path d="M0 50 L38 50 Q47 50 47 40 L47 0 M47 40 Q47 30 58 30 L95 30 Q105 30 105 20 L105 0 M47 50 Q47 64 60 64 L98 64 Q111 64 111 52 L111 30 Q111 18 124 18 L148 18" fill="none" stroke="#334150" stroke-width="3"/><path d="M0 50 L38 50 Q47 50 47 40 L47 27" fill="none" stroke="#ef574e" stroke-width="3"/><circle cx="47" cy="27" r="4" fill="#fff" stroke="#ef574e" stroke-width="2"/><circle cx="124" cy="18" r="2" fill="#81909f"/></svg></div><div class="route-foot"><span>INFINITE LOOP</span><span id="distance-value">0.0 KM</span></div></div>
+
+    <div class="controls-hint" id="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span><i></i><kbd>SPACE</kbd><span>BOOST</span></div>
+    <div class="mobile-controls" aria-label="Touch driving controls"><button data-control="left" aria-label="Steer left">‹</button><div class="mobile-pedals"><button data-control="boost" aria-label="Boost">BOOST</button><button data-control="gas" aria-label="Accelerate">▲</button></div><button data-control="right" aria-label="Steer right">›</button></div>
+    <div class="toast" id="toast">NIGHT CITY / NO LIMITS</div>
+    <div class="loading" id="loading"><div class="loader-ring"></div><span>BUILDING YOUR CITY</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
