@@ -1,15 +1,15 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');let W=900,H=520,last=0,tick=0,toastTimer;
 const regions=[
- {name:'Kingdom of Eldoria',icon:'🏰',weather:'☀ Clear skies',ground:'#b4a16d',light:'#d0b979',dark:'#806f4c',accent:'#f2d394',obstacle:'wall',enemy:'guard',foes:'rogue bandits',coords:'Guild Square, Eldoria'},
- {name:'Mystic Forest',icon:'🌿',weather:'☀ Dappled light',ground:'#668765',light:'#7f9b72',dark:'#405d4c',accent:'#a9d887',obstacle:'tree',enemy:'imp',foes:'enchanted creatures',coords:'Whispering Glade'},
- {name:'Frozen Kingdom',icon:'🏔️',weather:'❄ Snowfall',ground:'#859ba0',light:'#b2c2bf',dark:'#536b75',accent:'#d9e7ec',obstacle:'pine',enemy:'wolf',foes:'frost wolves',coords:'Frostspire Pass'},
+ {name:'Eldoria Kingdom',icon:'🏰',weather:'☀ Clear skies',ground:'#b4a16d',light:'#d0b979',dark:'#806f4c',accent:'#f2d394',obstacle:'wall',enemy:'guard',foes:'rogue bandits',coords:'Adventurer Guild, Eldoria'},
+ {name:'Mystic Forest',icon:'🌿',weather:'☀ Dappled light',ground:'#668765',light:'#7f9b72',dark:'#405d4c',accent:'#a9d887',obstacle:'tree',enemy:'imp',foes:'magical beasts',coords:'Hidden caves & ancient elemental crystals'},
+ {name:'Frostheim',icon:'🏔️',weather:'❄ Snowfall',ground:'#859ba0',light:'#b2c2bf',dark:'#536b75',accent:'#d9e7ec',obstacle:'pine',enemy:'wolf',foes:'ice monsters',coords:'Frozen villages & ice magic'},
  {name:'Desert of Shadows',icon:'🏜️',weather:'☀ Desert heat',ground:'#a58b68',light:'#c7ac7e',dark:'#75654f',accent:'#d8a85e',obstacle:'pillar',enemy:'wisp',foes:'temple guardians',coords:'Ruins of the Sunken Temple'},
  {name:'Dragon Valley',icon:'🐉',weather:'☁ Ashen skies',ground:'#756d75',light:'#9b8691',dark:'#474150',accent:'#f0a36d',obstacle:'rock',enemy:'wraith',foes:'valley dragons',coords:'The Embercrag Trail'},
  {name:'Sky Kingdom',icon:'☁️',weather:'✦ Above the clouds',ground:'#8eaaae',light:'#b7c8d0',dark:'#54727d',accent:'#f0cc83',obstacle:'crystal',enemy:'wraith',foes:'Sky Kingdom guardians',coords:'Floating Islands'}
 ];
 const quests=[
- {name:'Mission 1: The Beginning',type:'Opening mission',kind:'guild',desc:'You arrive in Eldoria, an enormous kingdom. The Guild Master gives you your first assignment: discover why mysterious magical energy is appearing near the Mystic Forest.',target:3,xp:40,coins:12,decision:'How should Eldoria respond to the mysterious energy?',choices:['Unite the villages','Strengthen the guild']},
+ {name:'Mission 1: The Beginning',type:'Opening mission',kind:'guild',desc:'You arrive in Eldoria Kingdom, an enormous starting region. The Guild Master gives you your first assignment: discover why mysterious magical energy is appearing near the Mystic Forest.',target:3,xp:40,coins:12,decision:'How should Eldoria respond to the mysterious energy?',choices:['Unite the villages','Strengthen the guild']},
  {name:'Whispers in the Green',type:'Side quest',kind:'side',desc:'Magical creatures are stirring in the Mystic Forest. Clear the glade and find its hidden village.',target:4,xp:65,coins:20,decision:'Who should guide the forest’s future?',choices:['Aid the village','Trust the ancient grove']},
  {name:'Secrets Beneath the Snow',type:'Exploration quest',kind:'exploration',desc:'Frost wolves prowl the mountain pass. Defeat them and uncover the ancient secret.',target:4,xp:85,coins:25,decision:'What becomes of the recovered ice rune?',choices:['Return it to Frostspire','Keep it with the guild']},
  {name:'The Shadowed Temple',type:'Boss quest',kind:'boss',desc:'Explore the lost temple and mysterious ruins. Defeat the guardians blocking the way.',target:5,xp:110,coins:32,decision:'How should the temple be protected?',choices:['Open it to scholars','Seal it for its guardians']},
@@ -30,7 +30,7 @@ const unlocks=[
 const ranks=[
  {title:'Beginner',short:'F',min:1,unlock:'Eldoria Guild contracts'},
  {title:'Explorer',short:'E',min:3,unlock:'Mystic Forest expeditions'},
- {title:'Fighter',short:'D',min:5,unlock:'Frozen Kingdom challenges'},
+ {title:'Fighter',short:'D',min:5,unlock:'Frostheim challenges'},
  {title:'Elite',short:'C',min:7,unlock:'Desert of Shadows ruins'},
  {title:'Master',short:'B',min:9,unlock:'Dragon Valley quests'},
  {title:'Grandmaster',short:'A',min:11,unlock:'Sky Kingdom trials'},
